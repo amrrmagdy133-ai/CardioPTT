@@ -1,9 +1,9 @@
 name: Build CardioPTT (Android + Windows)
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build-android:
@@ -18,8 +18,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: 'stable'
-      - name: Initialize Android runner & build APK
-        working-directory: cardioptt_app
+      - name: Initialize Android runner and build APK
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
           flutter create --platforms=android --org=com.cardioptt .
@@ -29,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: CardioPTT-Android-APK
-          path: cardioptt_app/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
 
   build-windows:
     runs-on: windows-latest
@@ -39,8 +38,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: 'stable'
-      - name: Initialize Windows runner & build Release
-        working-directory: cardioptt_app
+      - name: Initialize Windows runner and build Release
         run: |
           flutter create --platforms=windows --org=com.cardioptt .
           flutter pub get
@@ -48,4 +46,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: CardioPTT-Windows-Release
-          path: cardioptt_app/build/windows/x64/runner/Release/
+          path: build/windows/x64/runner/Release/
