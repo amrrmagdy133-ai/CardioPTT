@@ -21,7 +21,7 @@ jobs:
       - name: Initialize Android runner and build APK
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
-          flutter create --platforms=android --org=com.cardioptt .
+          flutter create --platforms=android --org=com.cardioptt --project-name=cardioptt_app .
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           flutter pub get
           flutter build apk --release
@@ -39,8 +39,9 @@ jobs:
           flutter-version: '3.24.5'
           channel: 'stable'
       - name: Initialize Windows runner and build Release
+        shell: bash
         run: |
-          flutter create --platforms=windows --org=com.cardioptt .
+          flutter create --platforms=windows --org=com.cardioptt --project-name=cardioptt_app .
           flutter pub get
           flutter build windows --release
       - uses: actions/upload-artifact@v4
