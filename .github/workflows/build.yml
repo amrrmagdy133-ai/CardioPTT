@@ -18,7 +18,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: 'stable'
-      - name: Initialize Android runner and build APK
+      - name: Build APK
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
           flutter create --platforms=android --org=com.cardioptt --project-name=cardioptt_app .
@@ -31,14 +31,14 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
 
   build-windows:
-   runs-on: windows-2022
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.5'
           channel: 'stable'
-      - name: Initialize Windows runner and build Release
+      - name: Build Windows
         shell: bash
         run: |
           flutter create --platforms=windows --org=com.cardioptt --project-name=cardioptt_app .
